@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOCAL IP TV PLAYER | Designed By A.H.M RIFAT HASAN</title>
+    
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VTNHF7TQMV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-VTNHF7TQMV');
+</script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background-color: #050505; overflow: hidden; font-family: 'Hind Siliguri', 'Inter', sans-serif; color: #fff; }
+        .video-js { width: 100% !important; height: 100% !important; background-color: transparent; }
+
+        /* =========================================
+           ULTRA PREMIUM CONTROL BAR
+           ========================================= */
+        .video-js .vjs-control-bar {
+            background: rgba(18, 18, 18, 0.85) !important;
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 40px !important;
+            bottom: 30px !important; left: 50% !important; transform: translateX(-50%) !important;
+            width: calc(100% - 60px) !important; max-width: 850px !important; height: 56px !important;
+            display: flex !important; align-items: center !important; padding: 0 15px !important;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .video-js .vjs-button { width: 44px !important; height: 44px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 50% !important; margin: 0 4px !important; transition: all 0.2s ease; background: transparent !important; }
+        .video-js .vjs-button:hover { background: rgba(255, 255, 255, 0.15) !important; }
+        .video-js .vjs-icon-placeholder:before { font-size: 1.6em !important; line-height: 1 !important; display: flex; align-items: center; justify-content: center; }
+        .video-js .vjs-volume-panel { display: flex !important; align-items: center !important; width: auto !important; }
+        .video-js .vjs-volume-panel .vjs-volume-control { display: flex !important; align-items: center !important; height: 100% !important; }
+        .video-js .vjs-picture-in-picture-control { margin-left: auto !important; }
+
+        /* Custom LIVE Badge */
+        .video-js .vjs-live-control {
+            width: auto !important; height: 32px !important; padding: 0 14px !important;
+            margin: 0 5px 0 10px !important; background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px !important;
+            display: flex !important; align-items: center !important; pointer-events: none;
+        }
+        .video-js .vjs-live-display {
+            font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.5px;
+            color: #ffffff !important; display: flex !important; align-items: center !important; text-transform: uppercase;
+        }
+        .video-js .vjs-live-display::before {
+            content: ''; display: inline-block; width: 8px; height: 8px;
+            background-color: #ff2a2a; border-radius: 50%; margin-right: 8px;
+            box-shadow: 0 0 8px rgba(255, 42, 42, 0.8); animation: pulse-dot 1.5s infinite;
+        }
+        @keyframes pulse-dot {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 42, 42, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255, 42, 42, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 42, 42, 0); }
+        }
+
+        /* Live Viewer Counter Styling */
+        .vjs-view-counter {
+            display: flex !important; align-items: center !important;
+            color: #ff4d4d !important; font-size: 13px !important; font-weight: 600 !important;
+            background: rgba(255, 77, 77, 0.1) !important; padding: 0 12px !important;
+            height: 32px !important; border-radius: 20px !important;
+            border: 1px solid rgba(255, 77, 77, 0.2) !important; margin-left: 5px !important;
+        }
+        .vjs-view-counter svg { margin-right: 6px; }
+        .vjs-progress-control, .vjs-current-time, .vjs-time-divider, .vjs-duration, .vjs-remaining-time { display: none !important; }
+
+        /* Social Box */
+        .social-box {
+            position: absolute; top: 30px; left: 30px; z-index: 999;
+            display: flex; flex-direction: column; gap: 10px; background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(12px); padding: 12px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .social-btn { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #fff; text-decoration: none; transition: 0.3s; }
+        .btn-fb { background: rgba(24, 119, 242, 0.2); border: 1px solid rgba(24, 119, 242, 0.4); color: #6db0ff; }
+        .btn-fb:hover { background: #1877F2; color: #fff; }
+        .btn-tg { background: rgba(34, 158, 217, 0.2); border: 1px solid rgba(34, 158, 217, 0.4); color: #6fc8ff; }
+        .btn-tg:hover { background: #229ED9; color: #fff; }
+        .close-social { align-self: flex-end; background: transparent; border: none; color: #888; font-size: 16px; cursor: pointer; margin-bottom: -5px; margin-top: -5px; transition: 0.2s; }
+        .close-social:hover { color: #fff; }
+
+        /* Updated Server Box - Premium & Responsive */
+        .server-box {
+            display:none !important; 
+            position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); z-index: 999;
+            display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; 
+            background: rgba(15, 15, 15, 0.6); backdrop-filter: blur(12px);
+            padding: 8px 12px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .server-btn {
+            background: rgba(255,255,255,0.08); color: #ddd; padding: 10px 18px;
+            border-radius: 14px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.12);
+        }
+        .server-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+        .server-btn.active {
+            background: linear-gradient(135deg,#ff2a2a,#ff6b6b); color: #fff; box-shadow: 0 6px 20px rgba(255, 42, 42, 0.45); font-weight: 800;
+        }
+
+        /* =========================================
+           MOBILE RESPONSIVE ADJUSTMENTS 📱
+           ========================================= */
+        @media (max-width: 768px) {
+            .social-box { top: 15px; left: 15px; padding: 10px; transform: scale(0.85); transform-origin: top left; }
+            
+            /* Server Box Mobile Placement */
+            .server-box {
+            display:none !important; 
+                top: auto; bottom: 80px; left: 50%; right: auto; transform: translateX(-50%);
+                max-width: 95%; flex-direction: row; flex-wrap: nowrap;
+                justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch;
+            }
+            .server-box::-webkit-scrollbar { display: none; }
+            .server-btn { white-space: nowrap; }
+
+            /* ✅ Control Bar & Fullscreen Button Fixes for Mobile */
+            .video-js .vjs-control-bar { 
+                width: 96% !important; /* জায়গা বাড়ানো হয়েছে */
+                bottom: 15px !important; 
+                height: 48px !important; 
+                padding: 0 5px !important; /* ভেতরের প্যাডিং কমানো হয়েছে */
+            }
+            
+            /* বাটনের সাইজ মোবাইলের জন্য পারফেক্ট করা হয়েছে */
+            .video-js .vjs-button {
+                width: 36px !important; 
+                height: 36px !important; 
+                margin: 0 2px !important;
+            }
+            .video-js .vjs-icon-placeholder:before {
+                font-size: 1.4em !important;
+            }
+
+            /* Live Badge ও Counter সাইজ অ্যাডজাস্ট */
+            .video-js .vjs-live-control { 
+                margin: 0 2px 0 5px !important; 
+                padding: 0 8px !important; 
+                height: 28px !important; 
+            }
+            .vjs-view-counter { 
+                padding: 0 6px !important; 
+                font-size: 11px !important; 
+                height: 28px !important; 
+                margin-left: 2px !important; 
+            }
+            
+            .locker-box { padding: 40px 25px; }
+            .locker-box h2 { font-size: 22px; }
+            .locker-box p { font-size: 15px; }
+        }
+    
+/* Mobile fullscreen fix */
+.video-js.vjs-fullscreen {
+    width:100% !important;
+    height:100% !important;
+    position:fixed !important;
+    inset:0 !important;
+    z-index:999999 !important;
+}
+.video-js .vjs-fullscreen-control {
+    display:flex !important;
+}
+@media(max-width:768px){
+ .video-js .vjs-control-bar{
+   bottom:10px !important;
+   width:98% !important;
+ }
+}
+</style>
+</head>
+<body>
+
+<div class="server-box">
+            <button id="btn-0" class="server-btn active" onclick="changeServer('http://103.165.93.31:8095/btv/tracks-v1a1/mono.m3u8', 0)">
+            Server 1        </button>
+            
+            
+            
+    </div>
+
+<video id="live-player" class="video-js vjs-default-skin vjs-big-play-centered" controls autoplay muted playsinline preload="auto">
+    <source src="http://103.165.93.31:8095/btv/tracks-v1a1/mono.m3u8" type="application/x-mpegURL">
+</video>
+
+<script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+<script>
+    // ==========================================
+    // PLAYER LOGIC
+    // ==========================================
+    var serverList = ["http://103.165.93.31:8095/btv/tracks-v1a1/mono.m3u8"];
+    var currentServerIndex = 0;
+    var isSwitching = false; 
+
+    var player = videojs('live-player', {
+        html5: { vhs: { overrideNative: true, allowCrossfileNaming: true } },
+        muted: true, // Forces muted for initial autoplay reliability
+        controlBar: {
+            children: [
+                'playToggle',
+                'volumePanel',
+                'liveDisplay', 
+                'pictureInPictureToggle', 
+                'fullscreenToggle'
+            ]
+        }
+    });
+
+    player.ready(function() {
+        player.muted(true);
+        player.play();
+});
+
+    function changeServer(url, index) {
+        if (index === 0 && currentServerIndex !== 0) {
+            window.location.reload(); 
+            return;
+        }
+
+        currentServerIndex = index;
+        isSwitching = true; 
+        
+        document.querySelectorAll('.server-btn').forEach(btn => btn.classList.remove('active'));
+        var activeBtn = document.getElementById('btn-' + index);
+        if(activeBtn) activeBtn.classList.add('active');
+        
+        player.error(null); 
+        player.pause();
+        
+        player.src({ src: url, type: 'application/x-mpegURL' });
+        player.load(); 
+        
+        player.play().then(function() {
+            isSwitching = false;
+        }).catch(function(error) {
+            console.log("Autoplay blocked or failed: ", error);
+            setTimeout(function() { isSwitching = false; }, 2500);
+        });
+    }
+
+    player.on('error', function() {
+        if (isSwitching) return; 
+        var nextServerIndex = currentServerIndex + 1;
+        if (nextServerIndex < serverList.length) {
+            isSwitching = true;
+            setTimeout(function() {
+                changeServer(serverList[nextServerIndex], nextServerIndex);
+            }, 3000);
+        }
+    });
+</script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"1f7d8a56c34342eeb554f35d27094085","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+<div id="container-52a898699ed2948d835252ecf29e89bc"></div>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA FHD by TahMiDx</title>
+    
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VTNHF7TQMV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-VTNHF7TQMV');
+</script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background-color: #050505; overflow: hidden; font-family: 'Hind Siliguri', 'Inter', sans-serif; color: #fff; }
+        .video-js { width: 100% !important; height: 100% !important; background-color: transparent; }
+
+        /* =========================================
+           ULTRA PREMIUM CONTROL BAR
+           ========================================= */
+        .video-js .vjs-control-bar {
+            background: rgba(18, 18, 18, 0.85) !important;
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 40px !important;
+            bottom: 30px !important; left: 50% !important; transform: translateX(-50%) !important;
+            width: calc(100% - 60px) !important; max-width: 850px !important; height: 56px !important;
+            display: flex !important; align-items: center !important; padding: 0 15px !important;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .video-js .vjs-button { width: 44px !important; height: 44px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 50% !important; margin: 0 4px !important; transition: all 0.2s ease; background: transparent !important; }
+        .video-js .vjs-button:hover { background: rgba(255, 255, 255, 0.15) !important; }
+        .video-js .vjs-icon-placeholder:before { font-size: 1.6em !important; line-height: 1 !important; display: flex; align-items: center; justify-content: center; }
+        .video-js .vjs-volume-panel { display: flex !important; align-items: center !important; width: auto !important; }
+        .video-js .vjs-volume-panel .vjs-volume-control { display: flex !important; align-items: center !important; height: 100% !important; }
+        .video-js .vjs-picture-in-picture-control { margin-left: auto !important; }
+
+        /* Custom LIVE Badge */
+        .video-js .vjs-live-control {
+            width: auto !important; height: 32px !important; padding: 0 14px !important;
+            margin: 0 5px 0 10px !important; background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px !important;
+            display: flex !important; align-items: center !important; pointer-events: none;
+        }
+        .video-js .vjs-live-display {
+            font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.5px;
+            color: #ffffff !important; display: flex !important; align-items: center !important; text-transform: uppercase;
+        }
+        .video-js .vjs-live-display::before {
+            content: ''; display: inline-block; width: 8px; height: 8px;
+            background-color: #ff2a2a; border-radius: 50%; margin-right: 8px;
+            box-shadow: 0 0 8px rgba(255, 42, 42, 0.8); animation: pulse-dot 1.5s infinite;
+        }
+        @keyframes pulse-dot {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 42, 42, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255, 42, 42, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 42, 42, 0); }
+        }
+
+        /* Live Viewer Counter Styling */
+        .vjs-view-counter {
+            display: flex !important; align-items: center !important;
+            color: #ff4d4d !important; font-size: 13px !important; font-weight: 600 !important;
+            background: rgba(255, 77, 77, 0.1) !important; padding: 0 12px !important;
+            height: 32px !important; border-radius: 20px !important;
+            border: 1px solid rgba(255, 77, 77, 0.2) !important; margin-left: 5px !important;
+        }
+        .vjs-view-counter svg { margin-right: 6px; }
+        .vjs-progress-control, .vjs-current-time, .vjs-time-divider, .vjs-duration, .vjs-remaining-time { display: none !important; }
+
+        /* Social Box */
+        .social-box {
+            position: absolute; top: 30px; left: 30px; z-index: 999;
+            display: flex; flex-direction: column; gap: 10px; background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(12px); padding: 12px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .social-btn { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #fff; text-decoration: none; transition: 0.3s; }
+        .btn-fb { background: rgba(24, 119, 242, 0.2); border: 1px solid rgba(24, 119, 242, 0.4); color: #6db0ff; }
+        .btn-fb:hover { background: #1877F2; color: #fff; }
+        .btn-tg { background: rgba(34, 158, 217, 0.2); border: 1px solid rgba(34, 158, 217, 0.4); color: #6fc8ff; }
+        .btn-tg:hover { background: #229ED9; color: #fff; }
+        .close-social { align-self: flex-end; background: transparent; border: none; color: #888; font-size: 16px; cursor: pointer; margin-bottom: -5px; margin-top: -5px; transition: 0.2s; }
+        .close-social:hover { color: #fff; }
+
+        /* Updated Server Box - Premium & Responsive */
+        .server-box {
+            display:none !important; 
+            position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); z-index: 999;
+            display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; 
+            background: rgba(15, 15, 15, 0.6); backdrop-filter: blur(12px);
+            padding: 8px 12px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .server-btn {
+            background: rgba(255,255,255,0.08); color: #ddd; padding: 10px 18px;
+            border-radius: 14px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.12);
+        }
+        .server-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+        .server-btn.active {
+            background: linear-gradient(135deg,#ff2a2a,#ff6b6b); color: #fff; box-shadow: 0 6px 20px rgba(255, 42, 42, 0.45); font-weight: 800;
+        }
+
+        /* =========================================
+           MOBILE RESPONSIVE ADJUSTMENTS 📱
+           ========================================= */
+        @media (max-width: 768px) {
+            .social-box { top: 15px; left: 15px; padding: 10px; transform: scale(0.85); transform-origin: top left; }
+            
+            /* Server Box Mobile Placement */
+            .server-box {
+            display:none !important; 
+                top: auto; bottom: 80px; left: 50%; right: auto; transform: translateX(-50%);
+                max-width: 95%; flex-direction: row; flex-wrap: nowrap;
+                justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch;
+            }
+            .server-box::-webkit-scrollbar { display: none; }
+            .server-btn { white-space: nowrap; }
+
+            /* ✅ Control Bar & Fullscreen Button Fixes for Mobile */
+            .video-js .vjs-control-bar { 
+                width: 96% !important; /* জায়গা বাড়ানো হয়েছে */
+                bottom: 15px !important; 
+                height: 48px !important; 
+                padding: 0 5px !important; /* ভেতরের প্যাডিং কমানো হয়েছে */
+            }
+            
+            /* বাটনের সাইজ মোবাইলের জন্য পারফেক্ট করা হয়েছে */
+            .video-js .vjs-button {
+                width: 36px !important; 
+                height: 36px !important; 
+                margin: 0 2px !important;
+            }
+            .video-js .vjs-icon-placeholder:before {
+                font-size: 1.4em !important;
+            }
+
+            /* Live Badge ও Counter সাইজ অ্যাডজাস্ট */
+            .video-js .vjs-live-control { 
+                margin: 0 2px 0 5px !important; 
+                padding: 0 8px !important; 
+                height: 28px !important; 
+            }
+            .vjs-view-counter { 
+                padding: 0 6px !important; 
+                font-size: 11px !important; 
+                height: 28px !important; 
+                margin-left: 2px !important; 
+            }
+            
+            .locker-box { padding: 40px 25px; }
+            .locker-box h2 { font-size: 22px; }
+            .locker-box p { font-size: 15px; }
+        }
+    
+/* Mobile fullscreen fix */
+.video-js.vjs-fullscreen {
+    width:100% !important;
+    height:100% !important;
+    position:fixed !important;
+    inset:0 !important;
+    z-index:999999 !important;
+}
+.video-js .vjs-fullscreen-control {
+    display:flex !important;
+}
+@media(max-width:768px){
+ .video-js .vjs-control-bar{
+   bottom:10px !important;
+   width:98% !important;
+ }
+}
+
+.social-box{
+position:absolute;top:24px;left:24px;z-index:9999;
+display:flex;flex-direction:column;gap:14px;
+background:rgba(10,10,10,.55);
+backdrop-filter:blur(16px);
+padding:18px;border-radius:22px;
+border:1px solid rgba(255,255,255,.08)
+}
+.social-btn{
+display:flex;align-items:center;gap:12px;
+padding:18px 22px;border-radius:18px;
+text-decoration:none;font-weight:700;
+font-size:18px;color:#8fd0ff
+}
+.btn-tg{background:rgba(34,158,217,.18)}
+.close-social{
+position:absolute;right:10px;top:4px;
+border:none;background:none;color:#aaa;font-size:20px
+}
+
+</style>
+</head>
+<body>
+
+<div class="server-box">
+            <button id="btn-0" class="server-btn active" onclick="changeServer('http://103.165.93.31:8095/btv/tracks-v1a1/mono.m3u8', 0)">
+            Server 1        </button>
+            
+            
+            
+    </div>
+
+<video id="live-player" class="video-js vjs-default-skin vjs-big-play-centered" controls autoplay muted playsinline preload="auto">
+    <source src="http://103.165.93.31:8095/btv/tracks-v1a1/mono.m3u8" type="application/x-mpegURL">
+</video>
+
+<script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+<script>
+    // ==========================================
+    // PLAYER LOGIC
+    // ==========================================
+    var serverList = ["http://103.165.93.31:8095/btv/tracks-v1a1/mono.m3u8"];
+    var currentServerIndex = 0;
+    var isSwitching = false; 
+
+    var player = videojs('live-player', {
+        html5: { vhs: { overrideNative: true, allowCrossfileNaming: true } },
+        muted: true, // Forces muted for initial autoplay reliability
+        controlBar: {
+            children: [
+                'playToggle',
+                'volumePanel',
+                'liveDisplay', 
+                'pictureInPictureToggle', 
+                'fullscreenToggle'
+            ]
+        }
+    });
+
+    player.ready(function() {
+        player.muted(true);
+        player.play();
+});
+
+    function changeServer(url, index) {
+        if (index === 0 && currentServerIndex !== 0) {
+            window.location.reload(); 
+            return;
+        }
+
+        currentServerIndex = index;
+        isSwitching = true; 
+        
+        document.querySelectorAll('.server-btn').forEach(btn => btn.classList.remove('active'));
+        var activeBtn = document.getElementById('btn-' + index);
+        if(activeBtn) activeBtn.classList.add('active');
+        
+        player.error(null); 
+        player.pause();
+        
+        player.src({ src: url, type: 'application/x-mpegURL' });
+        player.load(); 
+        
+        player.play().then(function() {
+            isSwitching = false;
+        }).catch(function(error) {
+            console.log("Autoplay blocked or failed: ", error);
+            setTimeout(function() { isSwitching = false; }, 2500);
+        });
+    }
+
+    player.on('error', function() {
+        if (isSwitching) return; 
+        var nextServerIndex = currentServerIndex + 1;
+        if (nextServerIndex < serverList.length) {
+            isSwitching = true;
+            setTimeout(function() {
+                changeServer(serverList[nextServerIndex], nextServerIndex);
+            }, 3000);
+        }
+    });
+</script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"1f7d8a56c34342eeb554f35d27094085","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+<div id="container-52a898699ed2948d835252ecf29e89bc"></div>
+
+
+<!-- LOCAL IP TV PLAYER | Designed By A.H.M RIFAT HASAN -->
+</body>
+</html>
